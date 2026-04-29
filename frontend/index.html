@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAVH.Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta name="description" content="Discover curated luxury home décor and professional architectural design services in Bangladesh.">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    /* ===== Home-specific styles ===== */
+    .featured-section { background: var(--white); }
+    .view-all-wrap { text-align: center; margin-top: 48px; }
+
+    /* Services preview */
+    .services-preview { background: var(--cream); }
+    .services-preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .srv-preview-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .srv-preview-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .srv-preview-visual {
+      height: 280px;
+      background: linear-gradient(135deg, var(--green-100), var(--green-300));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+    }
+    .srv-preview-content { padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; }
+    .srv-preview-content h3 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 400; color: var(--charcoal); margin-bottom: 12px; }
+    .srv-preview-content p { font-size: 14px; color: var(--gray-400); line-height: 1.8; margin-bottom: 20px; }
+    .srv-preview-content .price-tag { font-family: var(--font-display); font-size: 1.1rem; color: var(--green-500); margin-bottom: 20px; }
+
+    /* About section */
+    .about-section { overflow: hidden; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+      height: 520px;
+    }
+    .about-img-main {
+      position: absolute;
+      right: 0; top: 0;
+      width: 75%;
+      height: 80%;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--green-100), var(--green-300));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 80px;
+    }
+    .about-img-accent {
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 50%;
+      height: 55%;
+      border-radius: var(--radius-md);
+      background: var(--charcoal);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 8px;
+    }
+    .about-img-accent .num { font-family: var(--font-display); font-size: 3.5rem; color: white; line-height: 1; }
+    .about-img-accent .lbl { font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 1px; }
+    .about-features { list-style: none; margin: 28px 0 36px; }
+    .about-features li {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 12px 0; border-bottom: 1px solid var(--gray-100);
+    }
+    .about-features li:last-child { border-bottom: none; }
+    .about-feat-icon {
+      width: 40px; height: 40px;
+      background: var(--green-50);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .about-feat-title { font-size: 14px; font-weight: 600; color: var(--charcoal); margin-bottom: 2px; }
+    .about-feat-desc { font-size: 13px; color: var(--gray-400); }
+
+    /* COD / Payment section */
+    .payment-section {
+      background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-soft) 100%);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .payment-section .section-label { color: var(--green-300); }
+    .payment-section .section-title { color: white; }
+    .payment-section p { color: rgba(255,255,255,0.6); margin-bottom: 40px; }
+    .payment-badges { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .pay-badge {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 16px 24px;
+      border-radius: var(--radius-md);
+      color: white;
+      font-size: 14px; font-weight: 500;
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
+    }
+    .pay-badge:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+    .pay-badge .pay-icon { font-size: 24px; }
+
+    @media (max-width: 1024px) {
+      .services-preview-grid { grid-template-columns: 1fr; }
+      .srv-preview-card { grid-template-columns: 1fr; }
+      .srv-preview-visual { height: 200px; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Components injected by JS -->
+<script src="js/components.js"></script>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern" data-parallax="0.1"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="eyebrow">✦ Premium Home Décor — Dhaka, Bangladesh</div>
+      <h1 class="hero-title">
+        Design your<br>
+        <em class="accent">perfect space</em><br>
+        with us
+      </h1>
+      <p class="hero-subtitle">Curated luxury décor, handcrafted furniture, and professional design services — delivered to your door across Bangladesh.</p>
+      <div class="hero-actions">
+        <a href="products.html" class="btn btn-primary btn-lg">Explore Products</a>
+        <a href="services.html" class="btn btn-outline btn-lg">Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">Products</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">2K+</div>
+          <div class="hero-stat-label">Happy Clients</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">5★</div>
+          <div class="hero-stat-label">Rating</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-float top">
+      <div style="width:100%;height:100px;border-radius:8px;background:linear-gradient(135deg,#d8eedc,#7bbf8a);display:flex;align-items:center;justify-content:center;font-size:40px"><i class="fas fa-border-none"></i></div>
+        <strong>Arched Mirror</strong>
+        <p>৳8,500</p>
+      </div>
+      <div class="hero-card-main">
+      <div style="width:100%;height:320px;background:linear-gradient(160deg,#f0f7f1,#b0d9b9);display:flex;align-items:center;justify-content:center;font-size:96px"><i class="fas fa-leaf"></i></div>
+        <div class="hero-card-info">
+          <h4>Geometric Planter Set</h4>
+          <div class="hero-card-price">৳2,800</div>
+        </div>
+      </div>
+      <div class="hero-card-float bottom">
+      <div style="width:100%;height:100px;border-radius:8px;background:linear-gradient(135deg,#d8eedc,#7bbf8a);display:flex;align-items:center;justify-content:center;font-size:40px"><i class="fas fa-chair"></i></div>
+        <strong>Teak Table</strong>
+        <p>৳24,500</p>
+      </div>
+      <div class="hero-tag tag1">Free Delivery ৳3000+</div>
+      <div class="hero-tag tag2">Cash on Delivery <i class="fas fa-check" aria-hidden="true"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee-track">
+    <div class="marquee-item"><span>Premium Quality</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Handcrafted Furniture</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Free Delivery Above ৳3,000</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Cash on Delivery</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Architectural Design</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Home Redesign Services</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Made in Bangladesh</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>5★ Rated Studio</span><span class="marquee-dot"></span></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="marquee-item"><span>Premium Quality</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Handcrafted Furniture</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Free Delivery Above ৳3,000</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Cash on Delivery</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Architectural Design</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Home Redesign Services</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>Made in Bangladesh</span><span class="marquee-dot"></span></div>
+    <div class="marquee-item"><span>5★ Rated Studio</span><span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- ===== FEATURED PRODUCTS ===== -->
+<section class="section featured-section" id="featured">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Handpicked for You</span>
+      <h2 class="section-title">Featured <em>Products</em></h2>
+      <p>Discover our most-loved pieces, each selected for exceptional craftsmanship and design.</p>
+    </div>
+    <div class="products-grid" id="featured-products">
+      <div class="loading-center"><div class="loading-spinner"></div></div>
+    </div>
+    <div class="view-all-wrap reveal">
+      <a href="products.html" class="btn btn-outline btn-lg">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES PREVIEW ===== -->
+<section class="section services-preview">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Expert Services</span>
+      <h2 class="section-title">Transform your <em>space</em></h2>
+      <p>From architectural blueprints to interior transformations — we bring your vision to life.</p>
+    </div>
+    <div class="services-preview-grid">
+      <div class="srv-preview-card reveal-left" onclick="window.location.href='services.html'">
+        <div class="srv-preview-visual"><i class="fas fa-landmark" style="font-size:48px"></i></div>
+        <div class="srv-preview-content">
+          <span class="section-label">Architecture</span>
+          <h3>Architecture Design</h3>
+          <p>Full architectural solutions from concept sketches to construction-ready documents. Residential & commercial projects.</p>
+          <div class="price-tag">Starting from ৳50,000</div>
+          <a href="services.html" class="btn btn-primary btn-sm">Learn More →</a>
+        </div>
+      </div>
+      <div class="srv-preview-card reveal-right" onclick="window.location.href='services.html'">
+        <div class="srv-preview-visual"><i class="fas fa-house" style="font-size:48px"></i></div>
+        <div class="srv-preview-content">
+          <span class="section-label">Interior</span>
+          <h3>Home Redesign</h3>
+          <p>Transform any room into a curated sanctuary. We handle everything from layout planning to final styling.</p>
+          <div class="price-tag">Starting from ৳25,000</div>
+          <a href="services.html" class="btn btn-primary btn-sm">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section about-section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal-left">
+        <div class="about-img-main"><i class="fas fa-leaf" style="font-size:80px;color:rgba(255,255,255,0.9)"></i></div>
+        <div class="about-img-accent">
+          <div class="num">5+</div>
+          <div class="lbl">Years of Excellence</div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">Born from a <em>passion</em> for beautiful spaces</h2>
+        <p style="color:var(--gray-400);font-size:15px;line-height:1.9;margin-bottom:24px">
+          VAVH.Studio was founded in Dhaka with a singular mission: to make premium home décor and exceptional design services accessible to Bangladeshi homes. Every product we curate and every space we design tells a story.
+        </p>
+        <ul class="about-features">
+          <li>
+            <div class="about-feat-icon">✦</div>
+            <div>
+              <div class="about-feat-title">Curated Quality</div>
+              <div class="about-feat-desc">Every product hand-selected for durability, beauty, and value.</div>
+            </div>
+          </li>
+              <li>
+                <div class="about-feat-icon"><i class="fas fa-home"></i></div>
+                <div>
+                  <div class="about-feat-title">Expert Design Team</div>
+                  <div class="about-feat-desc">Trained architects and interior designers at your service.</div>
+                </div>
+              </li>
+            <li>
+              <div class="about-feat-icon"><i class="fas fa-truck"></i></div>
+              <div>
+                <div class="about-feat-title">Nationwide Delivery</div>
+                <div class="about-feat-desc">Fast, safe delivery across all 64 districts of Bangladesh.</div>
+              </div>
+            </li>
+        </ul>
+        <a href="services.html" class="btn btn-primary">Work With Us →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section testimonials-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Client Love</span>
+      <h2 class="section-title">What our clients <em>say</em></h2>
+      <p>Real stories from real customers across Bangladesh.</p>
+    </div>
+    <div class="testimonials-grid" id="testimonials-grid">
+      <div class="loading-center"><div class="loading-spinner"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST / PAYMENT ===== -->
+<section class="payment-section">
+  <div class="section-inner">
+    <span class="section-label">Safe & Easy Shopping</span>
+    <h2 class="section-title" style="color:white">Shop with <em style="color:var(--green-300)">confidence</em></h2>
+    <p>We make every transaction safe, transparent, and convenient.</p>
+    <div class="payment-badges reveal">
+      <div class="pay-badge"><span class="pay-icon"><i class="fas fa-truck"></i></span><span>Cash on Delivery</span></div>
+      <div class="pay-badge"><span class="pay-icon"><i class="fas fa-lock"></i></span><span>Secure Payments</span></div>
+      <div class="pay-badge"><span class="pay-icon"><i class="fas fa-undo"></i></span><span>Easy Returns</span></div>
+      <div class="pay-badge"><span class="pay-icon"><i class="fas fa-bolt"></i></span><span>Fast Shipping</span></div>
+      <div class="pay-badge"><span class="pay-icon"><i class="fas fa-trophy"></i></span><span>Quality Guaranteed</span></div>
+      <div class="pay-badge"><span class="pay-icon"><i class="fas fa-phone"></i></span><span>24/7 Support</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST BADGES ===== -->
+<section class="section trust-section">
+  <div class="section-inner">
+    <div class="trust-grid">
+      <div class="trust-item reveal">
+        <div class="trust-icon"><i class="fas fa-leaf" style="font-size:28px;color:var(--green-500)"></i></div>
+        <div class="trust-title">Eco-Friendly</div>
+        <div class="trust-desc">Sustainable materials and responsible sourcing in every product.</div>
+      </div>
+      <div class="trust-item reveal" style="transition-delay:0.1s">
+        <div class="trust-icon"><i class="fas fa-hand-paper" style="font-size:28px"></i></div>
+        <div class="trust-title">Handcrafted</div>
+        <div class="trust-desc">Each piece crafted with care by skilled artisans.</div>
+      </div>
+      <div class="trust-item reveal" style="transition-delay:0.2s">
+        <div class="trust-icon"><i class="fas fa-rocket" style="font-size:28px"></i></div>
+        <div class="trust-title">Express Delivery</div>
+        <div class="trust-desc">Delivered to Dhaka within 24–48 hours of order confirmation.</div>
+      </div>
+      <div class="trust-item reveal" style="transition-delay:0.3s">
+        <div class="trust-icon"><i class="fas fa-gem" style="font-size:28px;color:var(--green-500)"></i></div>
+        <div class="trust-title">Premium Quality</div>
+        <div class="trust-desc">Rigorous quality checks before every shipment leaves our studio.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  // Load featured products
+  try {
+    const data = await apiCall('/products?featured=1&limit=8');
+    const grid = document.getElementById('featured-products');
+    if (data.products.length) {
+      grid.innerHTML = data.products.map(buildProductCard).join('');
+      initScrollReveal();
+    } else {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--gray-400)">No featured products yet. <a href="products.html" style="color:var(--green-500)">Browse all products →</a></div>`;
+    }
+  } catch {
+    document.getElementById('featured-products').innerHTML = `
+      ${[
+        {id:1,name:'Arched Brass Mirror',price:8500,original_price:10000,category_id:1,category_name:'Mirrors',is_featured:1,rating:4.8,review_count:24,slug:'arched-brass-mirror'},
+        {id:2,name:'Geometric Diamond Planter',price:1800,original_price:2200,category_id:3,category_name:'3D Planters',is_featured:1,rating:4.6,review_count:67,slug:'geometric-diamond-planter'},
+        {id:3,name:'Solid Teak Coffee Table',price:24500,original_price:28000,category_id:2,category_name:'Wooden Furniture',is_featured:1,rating:4.9,review_count:42,slug:'solid-teak-coffee-table'},
+        {id:4,name:'Pyramid Succulent Set',price:2800,original_price:3500,category_id:3,category_name:'3D Planters',is_featured:1,rating:4.8,review_count:89,slug:'pyramid-succulent-set'},
+      ].map(buildProductCard).join('')}`;
+    initScrollReveal();
+  }
+
+  // Load testimonials
+  try {
+    const data = await apiCall('/testimonials');
+    const grid = document.getElementById('testimonials-grid');
+    if (data.testimonials?.length) {
+      grid.innerHTML = data.testimonials.map(t => `
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">${'★'.repeat(t.rating)}</div>
+          <div class="testimonial-text">${t.comment}</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">${t.name.charAt(0)}</div>
+            <div>
+              <div class="testimonial-name">${t.name}</div>
+              <div class="testimonial-role">${t.role}</div>
+            </div>
+          </div>
+        </div>`).join('');
+      initScrollReveal();
+    }
+  } catch {
+    const sampleT = [
+      {name:'Nadia Rahman',role:'Homeowner, Gulshan',rating:5,comment:'VAVH.Studio completely transformed our living room. The attention to detail and the quality of the products exceeded all our expectations. Truly a premium experience.'},
+      {name:'Arif Hossain',role:'Interior Enthusiast, Dhanmondi',rating:5,comment:'The 3D planters I ordered are absolutely stunning. The geometric design adds such a modern touch to my workspace. Fast delivery and excellent packaging too!'},
+      {name:'Samira Islam',role:'Architect, Banani',rating:5,comment:"As an architect myself, I have high standards. VAVH.Studio's design services are world-class. Their team understood our vision instantly and delivered beyond expectations."},
+      {name:'Tanvir Ahmed',role:'Business Owner, Uttara',rating:4,comment:'Ordered the teak coffee table and it\'s a masterpiece. Solid craftsmanship, beautiful finish. My entire family loves it. Will definitely order more pieces.'},
+    ];
+    document.getElementById('testimonials-grid').innerHTML = sampleT.map(t => `
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">${'★'.repeat(t.rating)}</div>
+        <div class="testimonial-text">${t.comment}</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">${t.name.charAt(0)}</div>
+          <div>
+            <div class="testimonial-name">${t.name}</div>
+            <div class="testimonial-role">${t.role}</div>
+          </div>
+        </div>
+      </div>`).join('');
+    initScrollReveal();
+  }
+});
+</script>
+</body>
+</html>

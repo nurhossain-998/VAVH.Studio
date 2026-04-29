@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — VAVH.Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<script src="js/components.js"></script>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span>Products</span>
+    </div>
+    <h1>Our <em style="color:var(--green-500);font-style:italic">Products</em></h1>
+    <p>Handpicked décor for spaces that deserve the finest.</p>
+  </div>
+</div>
+
+<!-- PRODUCTS LAYOUT -->
+<div class="products-layout">
+  <!-- Filter Bar -->
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-chip active" data-category="all">All</button>
+    <button class="filter-chip" data-category="mirrors">Mirrors</button>
+    <button class="filter-chip" data-category="wooden-furniture">Wooden Furniture</button>
+    <button class="filter-chip" data-category="3d-planters">3D Planters</button>
+    <button class="filter-chip" data-category="planter-pots">Planter Pots</button>
+      <div class="search-box" style="margin-left:auto">
+      <i class="fas fa-search icon" style="margin-right:8px"></i>
+      <input type="text" id="search-input" placeholder="Search products...">
+    </div>
+  </div>
+
+  <!-- Sort & Count -->
+  <div class="sort-bar">
+    <div class="result-count" id="result-count">Loading products...</div>
+    <select id="sort-select">
+      <option value="newest">Newest First</option>
+      <option value="price_asc">Price: Low to High</option>
+      <option value="price_desc">Price: High to Low</option>
+      <option value="rating">Top Rated</option>
+      <option value="name">Name A–Z</option>
+    </select>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="products-grid" id="products-grid">
+    <div class="loading-center" style="grid-column:1/-1"><div class="loading-spinner"></div></div>
+  </div>
+
+  <!-- Load More -->
+  <div style="text-align:center;margin-top:48px" id="load-more-wrap">
+    <button class="btn btn-outline btn-lg" id="load-more-btn" style="display:none">Load More Products</button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+let currentPage = 1;
+let currentCategory = 'all';
+let currentSort = 'newest';
+let currentSearch = '';
+let isLoading = false;
+
+// Read URL params
+const params = new URLSearchParams(window.location.search);
+if (params.get('category')) {
+  currentCategory = params.get('category');
+  document.querySelectorAll('.filter-chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.category === currentCategory);
+  });
+}
+
+async function loadProducts(reset = true) {
+  if (isLoading) return;
+  isLoading = true;
+  if (reset) currentPage = 1;
+
+  const grid = document.getElementById('products-grid');
+  if (reset) grid.innerHTML = `<div class="loading-center" style="grid-column:1/-1"><div class="loading-spinner"></div></div>`;
+
+  let url = `/products?page=${currentPage}&limit=12&sort=${currentSort}`;
+  if (currentCategory !== 'all') url += `&category=${currentCategory}`;
+  if (currentSearch) url += `&search=${encodeURIComponent(currentSearch)}`;
+
+  // Fallback sample data
+  const sampleProducts = [
+    {id:1,name:'Arched Brass Mirror',slug:'arched-brass-mirror',price:8500,original_price:10000,category_id:1,category_name:'Mirrors',is_featured:1,rating:4.8,review_count:24},
+    {id:2,name:'Hexagon Wall Mirror Set',slug:'hexagon-wall-mirror-set',price:6200,original_price:7500,category_id:1,category_name:'Mirrors',is_featured:1,rating:4.6,review_count:18},
+    {id:3,name:'Round Rattan Mirror',slug:'round-rattan-mirror',price:4800,original_price:null,category_id:1,category_name:'Mirrors',is_featured:0,rating:4.7,review_count:31},
+    {id:4,name:'Solid Teak Coffee Table',slug:'solid-teak-coffee-table',price:24500,original_price:28000,category_id:2,category_name:'Wooden Furniture',is_featured:1,rating:4.9,review_count:42},
+    {id:5,name:'Floating Shelf Set',slug:'floating-shelf-set',price:7800,original_price:null,category_id:2,category_name:'Wooden Furniture',is_featured:0,rating:4.5,review_count:15},
+    {id:6,name:'Minimalist Side Table',slug:'minimalist-side-table',price:12500,original_price:15000,category_id:2,category_name:'Wooden Furniture',is_featured:1,rating:4.7,review_count:28},
+    {id:7,name:'Geometric Diamond Planter',slug:'geometric-diamond-planter',price:1800,original_price:2200,category_id:3,category_name:'3D Planters',is_featured:1,rating:4.6,review_count:67},
+    {id:8,name:'Hexagonal Tower Planter',slug:'hexagonal-tower-planter',price:2400,original_price:null,category_id:3,category_name:'3D Planters',is_featured:0,rating:4.4,review_count:22},
+    {id:9,name:'Pyramid Succulent Set',slug:'pyramid-succulent-set',price:2800,original_price:3500,category_id:3,category_name:'3D Planters',is_featured:1,rating:4.8,review_count:89},
+    {id:10,name:'Terracotta Textured Pot',slug:'terracotta-textured-pot',price:1200,original_price:null,category_id:4,category_name:'Planter Pots',is_featured:0,rating:4.7,review_count:45},
+    {id:11,name:'Cement Matte Pot',slug:'cement-matte-pot',price:1500,original_price:1800,category_id:4,category_name:'Planter Pots',is_featured:1,rating:4.5,review_count:33},
+    {id:12,name:'Woven Rattan Pot Basket',slug:'woven-rattan-pot-basket',price:950,original_price:null,category_id:4,category_name:'Planter Pots',is_featured:0,rating:4.6,review_count:28},
+  ];
+
+  try {
+    const data = await apiCall(url);
+    renderProducts(data.products, reset);
+    document.getElementById('load-more-btn').style.display = data.products.length === 12 ? 'inline-flex' : 'none';
+  } catch {
+    // Use sample data filtered by category
+    let filtered = sampleProducts;
+    const catMap = { mirrors:1, 'wooden-furniture':2, '3d-planters':3, 'planter-pots':4 };
+    if (currentCategory !== 'all' && catMap[currentCategory]) {
+      filtered = filtered.filter(p => p.category_id === catMap[currentCategory]);
+    }
+    if (currentSearch) {
+      filtered = filtered.filter(p => p.name.toLowerCase().includes(currentSearch.toLowerCase()));
+    }
+    if (currentSort === 'price_asc') filtered.sort((a,b) => a.price - b.price);
+    else if (currentSort === 'price_desc') filtered.sort((a,b) => b.price - a.price);
+    else if (currentSort === 'rating') filtered.sort((a,b) => b.rating - a.rating);
+    renderProducts(filtered, reset);
+    document.getElementById('load-more-btn').style.display = 'none';
+  }
+  isLoading = false;
+}
+
+function renderProducts(products, reset) {
+  const grid = document.getElementById('products-grid');
+  const count = document.getElementById('result-count');
+    if (products.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--gray-400)">
+      <div style="font-size:48px;margin-bottom:16px"><i class="fas fa-search"></i></div>
+      <p>No products found. Try a different search or category.</p>
+    </div>`;
+    count.textContent = '0 products';
+    return;
+  }
+  const html = products.map(buildProductCard).join('');
+  if (reset) {
+    grid.innerHTML = html;
+  } else {
+    grid.insertAdjacentHTML('beforeend', html);
+  }
+  count.textContent = `${products.length} product${products.length !== 1 ? 's' : ''} found`;
+  initScrollReveal();
+  updateWishlistButtons();
+}
+
+// Filter chips
+document.getElementById('filter-bar').addEventListener('click', e => {
+  const chip = e.target.closest('.filter-chip');
+  if (!chip) return;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  currentCategory = chip.dataset.category;
+  loadProducts();
+});
+
+// Search
+let searchTimer;
+document.getElementById('search-input').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    currentSearch = e.target.value.trim();
+    loadProducts();
+  }, 400);
+});
+
+// Sort
+document.getElementById('sort-select').addEventListener('change', e => {
+  currentSort = e.target.value;
+  loadProducts();
+});
+
+// Load more
+document.getElementById('load-more-btn').addEventListener('click', () => {
+  currentPage++;
+  loadProducts(false);
+});
+
+// Init
+loadProducts();
+</script>
+</body>
+</html>

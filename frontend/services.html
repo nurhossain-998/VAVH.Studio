@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — VAVH.Studio</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .services-hero {
+      min-height: 60vh;
+      background: linear-gradient(160deg, var(--charcoal) 0%, #2a3d2d 100%);
+      display: flex;
+      align-items: center;
+      padding: 140px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .services-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(176,217,185,0.15) 1px, transparent 0);
+      background-size: 40px 40px;
+    }
+    .services-hero-inner { max-width: 1400px; margin: 0 auto; position: relative; z-index: 1; }
+    .services-hero h1 { font-family: var(--font-display); font-size: clamp(3rem,6vw,5rem); font-weight: 400; color: white; margin-bottom: 20px; }
+    .services-hero h1 em { color: var(--green-300); font-style: italic; }
+    .services-hero p { font-size: 17px; color: rgba(255,255,255,0.65); max-width: 560px; line-height: 1.8; }
+
+    .inquiry-section {
+      background: linear-gradient(135deg, var(--green-500), var(--green-600));
+      padding: 80px 0;
+      text-align: center;
+    }
+    .inquiry-section h2 { font-family: var(--font-display); font-size: 2.5rem; font-weight: 400; color: white; margin-bottom: 12px; }
+    .inquiry-section p { color: rgba(255,255,255,0.8); margin-bottom: 32px; font-size: 16px; }
+
+    .inquiry-form {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .inquiry-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 16px 20px;
+      border-radius: 100px;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 15px;
+      outline: none;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      backdrop-filter: blur(8px);
+    }
+    .inquiry-form input::placeholder { color: rgba(255,255,255,0.6); }
+    .inquiry-form input:focus { background: rgba(255,255,255,0.25); }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .portfolio-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .portfolio-visual {
+      height: 260px;
+      background: linear-gradient(135deg, var(--green-100), var(--green-300));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      transition: transform 0.4s ease;
+    }
+    .portfolio-item:hover .portfolio-visual { transform: scale(1.05); }
+    .portfolio-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(26,30,27,0.85));
+      padding: 32px 20px 16px;
+      color: white;
+      transform: translateY(30px);
+      transition: var(--transition);
+    }
+    .portfolio-item:hover .portfolio-caption { transform: translateY(0); }
+    .portfolio-caption h4 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .portfolio-caption p { font-size: 12px; color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 768px) {
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .services-hero { padding: 120px 20px 60px; }
+    }
+    @media (max-width: 480px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<script src="js/components.js"></script>
+
+<!-- HERO -->
+<div class="services-hero">
+  <div class="services-hero-inner">
+    <div class="breadcrumb" style="color:rgba(255,255,255,0.5)">
+      <a href="index.html" style="color:var(--green-300)">Home</a>
+      <span>›</span>
+      <span>Services</span>
+    </div>
+    <h1>Design <em>services</em><br>that transform</h1>
+    <p>From architectural blueprints to interior transformations — our expert team brings your dream space to life with precision and artistry.</p>
+  </div>
+</div>
+
+<!-- SERVICES GRID -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title">Our <em>Design</em> Services</h2>
+      <p>Professional, personalized, and premium — every project gets our full attention.</p>
+    </div>
+    <div class="services-grid" id="services-grid">
+      <div class="loading-center"><div class="loading-spinner"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<div class="service-process">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <span class="section-label" style="color:var(--green-300)">How We Work</span>
+      <h2 class="section-title" style="color:white">Our simple <em style="color:var(--green-300)">process</em></h2>
+    </div>
+    <div class="process-grid reveal">
+      <div class="process-step">
+        <div class="process-num">01</div>
+        <div class="process-title">Initial Consultation</div>
+        <div class="process-desc">We start with a detailed conversation about your vision, needs, and budget to understand your project.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">02</div>
+        <div class="process-title">Concept & Design</div>
+        <div class="process-desc">Our team creates detailed concepts, 3D visualizations, and material boards for your approval.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">03</div>
+        <div class="process-title">Refinement</div>
+        <div class="process-desc">We refine and perfect every detail based on your feedback until the design feels exactly right.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">04</div>
+        <div class="process-title">Delivery & Handover</div>
+        <div class="process-desc">Final files, documentation, or physical transformation — delivered on time and beyond expectations.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Our Work</span>
+      <h2 class="section-title">Recent <em>Projects</em></h2>
+      <p>A glimpse into the spaces we've transformed.</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item reveal">
+        <div class="portfolio-visual"><i class="fas fa-landmark" style="font-size:64px"></i></div>
+        <div class="portfolio-caption">
+          <h4>Modern Villa, Gulshan</h4>
+          <p>Architecture Design · 2024</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" style="transition-delay:0.1s">
+        <div class="portfolio-visual" style="background:linear-gradient(135deg,#e8d5b8,#c9a87a)"><i class="fas fa-couch" style="font-size:64px"></i></div>
+        <div class="portfolio-caption">
+          <h4>Living Room Redesign, Dhanmondi</h4>
+          <p>Interior Design · 2024</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" style="transition-delay:0.2s">
+        <div class="portfolio-visual" style="background:linear-gradient(135deg,#d4e8d5,#8fc99e)"><i class="fas fa-leaf" style="font-size:64px"></i></div>
+        <div class="portfolio-caption">
+          <h4>Green Office Space, Banani</h4>
+          <p>Commercial Interior · 2023</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" style="transition-delay:0.3s">
+        <div class="portfolio-visual" style="background:linear-gradient(135deg,#ddd5e8,#9e8fc9)"><i class="fas fa-bed" style="font-size:64px"></i></div>
+        <div class="portfolio-caption">
+          <h4>Master Suite, Uttara</h4>
+          <p>Home Redesign · 2023</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" style="transition-delay:0.4s">
+        <div class="portfolio-visual" style="background:linear-gradient(135deg,#e8d5d5,#c97a7a)"><i class="fas fa-utensils" style="font-size:64px"></i></div>
+        <div class="portfolio-caption">
+          <h4>Kitchen Transformation, Mirpur</h4>
+          <p>Interior Design · 2023</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" style="transition-delay:0.5s">
+        <div class="portfolio-visual" style="background:linear-gradient(135deg,#d5e8e4,#7ac9bb)"><i class="fas fa-building" style="font-size:64px"></i></div>
+        <div class="portfolio-caption">
+          <h4>Corporate HQ, Motijheel</h4>
+          <p>Architecture · 2022</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / INQUIRY -->
+<div class="inquiry-section">
+  <div class="section-inner">
+    <span class="section-label" style="color:rgba(255,255,255,0.7)">Let's Collaborate</span>
+    <h2>Ready to transform your space?</h2>
+    <p>Tell us about your project and we'll get back to you within 24 hours.</p>
+    <div class="inquiry-form">
+      <input type="text" id="inq-name" placeholder="Your name">
+      <input type="email" id="inq-email" placeholder="Your email">
+      <button class="btn btn-dark btn-lg" onclick="sendInquiry()">Get a Quote →</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+const sampleServices = [
+  {
+    id: 1, title: 'Architecture Design', icon: '<i class="fas fa-landmark"></i>',
+    short_description: 'Full architectural design from concept to construction documents.',
+    price_from: 50000, price_to: 500000,
+    features: JSON.stringify(["Initial consultation & site analysis","Conceptual design & 3D visualization","Construction drawings & documentation","Material & finish specification","Project management support","Post-completion walkthrough"])
+  },
+  {
+    id: 2, title: 'Home Redesign', icon: '<i class="fas fa-house"></i>',
+    short_description: 'Complete interior transformation tailored to your lifestyle.',
+    price_from: 25000, price_to: 200000,
+    features: JSON.stringify(["Space planning & layout optimization","Color palette & material selection","Furniture sourcing & placement","Lighting design","Decor & styling","Before & after presentation"])
+  }
+];
+
+async function loadServices() {
+  try {
+    const data = await apiCall('/services');
+    renderServices(data.services);
+  } catch {
+    renderServices(sampleServices);
+  }
+}
+
+function renderServices(services) {
+  const grid = document.getElementById('services-grid');
+  grid.innerHTML = services.map(s => {
+    let features = [];
+    try { features = typeof s.features === 'string' ? JSON.parse(s.features) : s.features; } catch {}
+    return `
+    <div class="service-card reveal">
+      <div class="service-icon"><span>${s.icon || '✦'}</span></div>
+      <div class="service-title">${s.title}</div>
+      <div class="service-desc">${s.short_description || s.description || ''}</div>
+      <ul class="service-features">
+        ${(features || []).map(f => `<li>${f}</li>`).join('')}
+      </ul>
+      <div class="service-price">
+        Starting from <strong>৳${Number(s.price_from).toLocaleString()}</strong>
+        ${s.price_to ? `– ৳${Number(s.price_to).toLocaleString()}` : ''}
+      </div>
+      <div style="margin-top:24px">
+        <button class="btn btn-primary" onclick="document.getElementById('inq-email').focus(); window.scrollTo({top:document.querySelector('.inquiry-section').offsetTop,behavior:'smooth'})">Request a Quote →</button>
+      </div>
+    </div>`;
+  }).join('');
+  initScrollReveal();
+}
+
+function sendInquiry() {
+  const name = document.getElementById('inq-name').value;
+  const email = document.getElementById('inq-email').value;
+  if (!name || !email) { toast('Please fill in your name and email', 'error'); return; }
+  toast(`Thank you, ${name}! We'll contact you at ${email} within 24 hours 🎉`, 'success', 5000);
+  document.getElementById('inq-name').value = '';
+  document.getElementById('inq-email').value = '';
+}
+
+loadServices();
+</script>
+</body>
+</html>
